@@ -1,0 +1,119 @@
+{
+  "name": "Siddhartha Hadkhale",
+  "firstName": "Siddhartha",
+  "lastName": "Hadkhale",
+  "role": "Cybersecurity graduate · DevOps & cloud infrastructure",
+  "location": "Kathmandu, Nepal",
+  "availability": "Cybersecurity · DevOps · cloud infrastructure",
+  "email": "me@siddharthahadkhale.com.np",
+  "github": "https://github.com/sidudakid",
+  "domain": "siddharthahadkhale.com.np",
+  "intro": "I’m learning to build secure, dependable systems for software that needs to move with confidence.",
+  "summary": "Cybersecurity graduate turning curiosity about Linux, cloud and application security into practical infrastructure projects. Interested in the places where secure engineering meets reliable delivery.",
+  "education": {
+    "degree": "BSc (Hons) Cybersecurity and Ethical Hacking",
+    "school": "Softwarica College of IT & E-Commerce",
+    "affiliation": "Coventry University · United Kingdom",
+    "result": "Upper Second-Class Honours",
+    "credits": "360 UK credits · Three-year programme"
+  },
+  "stats": [
+    {
+      "value": "2:1",
+      "label": "Honours degree"
+    },
+    {
+      "value": "1st",
+      "label": "Softwarica CTF"
+    },
+    {
+      "value": "3",
+      "label": "Builds in progress"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Cloud & delivery",
+      "items": [
+        "AWS · EC2, S3, IAM",
+        "Docker & Compose",
+        "GitHub Actions",
+        "CI/CD fundamentals"
+      ]
+    },
+    {
+      "group": "Security",
+      "items": [
+        "OWASP Top 10",
+        "API security testing",
+        "Burp Suite",
+        "Vulnerability assessment"
+      ]
+    },
+    {
+      "group": "Systems & code",
+      "items": [
+        "Linux · Ubuntu, Kali",
+        "Python · Rust · C",
+        "JavaScript · PHP · Laravel",
+        "SQL · PostgreSQL"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "number": "01",
+      "title": "Linux Security Monitor",
+      "kind": "SYSTEMS · PERSONAL",
+      "state": "IN DEVELOPMENT",
+      "description": "A command-line Linux monitor exploring process metadata and parent-child relationships—building toward suspicious-activity alerts and file-integrity checks.",
+      "stack": [
+        "Linux",
+        "Process monitoring",
+        "Security telemetry"
+      ],
+      "visual": "process"
+    },
+    {
+      "number": "02",
+      "title": "SecureDocs",
+      "kind": "APPLICATION SECURITY · ACADEMIC",
+      "state": "COMPLETED",
+      "description": "A secure document-management concept for SMEs, designed around confidentiality and accountability: end-to-end encryption, AES-256 at rest, role-based access and audit logging.",
+      "stack": [
+        "AES-256",
+        "RBAC",
+        "Audit logging"
+      ],
+      "visual": "shield"
+    },
+    {
+      "number": "03",
+      "title": "RustyPOS",
+      "kind": "CLOUD · PERSONAL",
+      "state": "IN DEVELOPMENT",
+      "description": "A self-hosted point-of-sale platform built around containerized services and PostgreSQL, with hands-on work in VPS deployment and reverse-proxy setup.",
+      "stack": [
+        "Docker",
+        "PostgreSQL",
+        "Linux VPS"
+      ],
+      "visual": "layers"
+    }
+  ],
+  "certifications": [
+    "CCEP",
+    "ASCP · ongoing",
+    "AWS Skill Builder · Introduction to Computing 101",
+    "LFS162 · Introduction to DevOps and SRE",
+    "1st place · Softwarica CTF"
+  ],
+  "interests": [
+    "Cloud infrastructure",
+    "Cloud security",
+    "Application security",
+    "Infrastructure automation",
+    "Secure delivery pipelines"
+  ],
+  "footer": "Building carefully. Learning constantly."
+}
