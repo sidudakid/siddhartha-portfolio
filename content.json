@@ -1,11 +1,11 @@
 {
-  "name": "Siddhartha Hadkhale",
+  "name": "sidudakid",
   "firstName": "Siddhartha",
   "lastName": "Hadkhale",
   "role": "Cybersecurity graduate · DevOps & cloud infrastructure",
   "location": "Kathmandu, Nepal",
   "availability": "Cybersecurity · DevOps · cloud infrastructure",
-  "email": "me@siddharthahadkhale.com.np",
+  "email": "siddharthahadkhal3@gmail.com",
   "github": "https://github.com/sidudakid",
   "domain": "siddharthahadkhale.com.np",
   "intro": "I’m learning to build secure, dependable systems for software that needs to move with confidence.",
@@ -15,7 +15,7 @@
     "school": "Softwarica College of IT & E-Commerce",
     "affiliation": "Coventry University · United Kingdom",
     "result": "Upper Second-Class Honours",
-    "credits": "360 UK credits · Three-year programme"
+    "credits": "Three-year programme"
   },
   "stats": [
     {
@@ -35,7 +35,9 @@
     {
       "group": "Cloud & delivery",
       "items": [
-        "AWS · EC2, S3, IAM",
+        "AWS · EC2",
+        "S3",
+        "IAM",
         "Docker & Compose",
         "GitHub Actions",
         "CI/CD fundamentals"
@@ -53,7 +55,8 @@
     {
       "group": "Systems & code",
       "items": [
-        "Linux · Ubuntu, Kali",
+        "Linux · Ubuntu",
+        "Kali",
         "Python · Rust · C",
         "JavaScript · PHP · Laravel",
         "SQL · PostgreSQL"
@@ -99,6 +102,17 @@
         "Linux VPS"
       ],
       "visual": "layers"
+    },
+    {
+      "number": "04",
+      "title": "nShell",
+      "kind": "LInux shell",
+      "state": "IN DEVELOPMENT",
+      "description": "A minimal shell written in c for learning.",
+      "stack": [
+        "C"
+      ],
+      "visual": "process"
     }
   ],
   "certifications": [
@@ -118,5 +132,7 @@
     "Infrastructure automation",
     "Secure delivery pipelines"
   ],
-  "footer": "Building carefully. Learning constantly."
+  "footer": "Building carefully. Learning constantly.",
+  "seoTitle": "Siddhartha Hadkhale | Cybersecurity, DevOps & Cloud",
+  "seoDescription": "Cybersecurity graduate Siddhartha Hadkhale a.k.a sidudakid explores secure cloud infrastructure, Linux, DevOps, CI/CD and application security through practical projects."
 }

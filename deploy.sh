@@ -7,12 +7,12 @@ UNIT=/etc/systemd/system/siddhartha-portfolio.service
 MODE=install
 if [[ "${1:-}" == "--check" ]]; then MODE=check; fi
 if [[ $MODE == install && $EUID -ne 0 ]]; then echo 'Run with: sudo bash /home/admin/siddhartha-portfolio/deploy.sh' >&2; exit 1; fi
-for f in index.html styles.css app.js content.json nginx-locations.conf siddhartha-portfolio.service server.js admin.html favicon.svg site.webmanifest robots.txt sitemap.xml og-cover.png 404.html; do [[ -r "$APP_DIR/$f" ]] || { echo "Missing $APP_DIR/$f" >&2; exit 1; }; done
+for f in index.html styles.css app.js content.json nginx-locations.conf siddhartha-portfolio.service server.js admin.html markdown.js writing-template.html posts.seed.json favicon.svg site.webmanifest robots.txt sitemap.xml og-cover.png 404.html; do [[ -r "$APP_DIR/$f" ]] || { echo "Missing $APP_DIR/$f" >&2; exit 1; }; done
 [[ -r $SITE ]] || { echo "Nginx site config not found: $SITE" >&2; exit 1; }
 if [[ $MODE == install ]]; then
   BACKUP="$SITE.before-portfolio.$(date -u +%Y%m%dT%H%M%SZ)"
   cp -a "$SITE" "$BACKUP"
-  install -m 644 "$APP_DIR/index.html" "$APP_DIR/styles.css" "$APP_DIR/app.js" "$APP_DIR/content.json" "$APP_DIR/favicon.svg" "$APP_DIR/site.webmanifest" "$APP_DIR/robots.txt" "$APP_DIR/sitemap.xml" "$APP_DIR/og-cover.png" "$APP_DIR/404.html" /var/www/html/
+  install -m 644 "$APP_DIR/index.html" "$APP_DIR/styles.css" "$APP_DIR/app.js" "$APP_DIR/content.json" "$APP_DIR/favicon.svg" "$APP_DIR/site.webmanifest" "$APP_DIR/robots.txt" "$APP_DIR/sitemap.xml" "$APP_DIR/og-cover.png" "$APP_DIR/markdown.js" "$APP_DIR/404.html" /var/www/html/
   install -m 644 "$APP_DIR/nginx-locations.conf" "$SNIPPET"
 fi
 python3 - "$SITE" "$MODE" <<'PY'
@@ -59,7 +59,8 @@ if [[ $MODE == check ]]; then echo 'Config target verified. To install, run: sud
 if ! nginx -t; then cp -a "$BACKUP" "$SITE"; echo 'Nginx test failed; original config restored from backup.' >&2; exit 1; fi
 install -m 644 "$APP_DIR/siddhartha-portfolio.service" "$UNIT"
 systemctl daemon-reload
-systemctl enable --now siddhartha-portfolio
+systemctl enable siddhartha-portfolio
+if systemctl is-active --quiet siddhartha-portfolio; then systemctl restart siddhartha-portfolio; else systemctl start siddhartha-portfolio; fi
 systemctl reload nginx
 echo 'Portfolio and admin API installed. Visit https://siddharthahadkhale.com.np/.'
 echo 'Initial private admin password file: /home/admin/siddhartha-portfolio/.first-login-password'

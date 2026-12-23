@@ -1,0 +1,3179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Portfolio studio · Siddhartha Hadkhale</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f2eb;
+      --surface: #fbfaf6;
+      --field: #fffefa;
+      --ink: #17201f;
+      --muted: #69716c;
+      --blue: #2455e6;
+      --blue-soft: #eef1fc;
+      --orange: #f07842;
+      --line: #d6d3ca;
+      --line-strong: #c2beb3;
+      --danger: #b83a26;
+      --danger-soft: #fff5f2;
+      --success: #276543;
+      --success-soft: #edf7f1;
+      --warn: #8f5a20;
+      --warn-soft: #fdf4e7;
+      --display: 'Manrope', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+      --radius: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--blue);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .top {
+      border-bottom: 1px solid var(--line);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 max(calc((100vw - 1220px) / 2), 24px);
+      background: var(--paper);
+    }
+
+    .logo {
+      font: 800 17px var(--display);
+      letter-spacing: -0.06em;
+    }
+
+    .logo i {
+      color: var(--blue);
+      font-style: normal;
+    }
+
+    .top-link {
+      font: 600 12px var(--sans);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .top-link:hover {
+      color: var(--blue);
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    /* Layout shell */
+    .wrap {
+      max-width: 1220px;
+      margin: 38px auto 60px;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      font: 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    h1 {
+      font: 800 clamp(34px, 5vw, 52px)/1.05 var(--display);
+      letter-spacing: -0.07em;
+      margin: 10px 0 8px;
+    }
+
+    .lede {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 0 18px;
+    }
+
+    .panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      scroll-margin-top: 96px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Login */
+    .login {
+      max-width: 460px;
+      margin: 56px auto;
+    }
+
+    /* Forms */
+    .label {
+      display: block;
+      font: 500 10px var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--field);
+      color: var(--ink);
+      padding: 10px 11px;
+      font: 14px var(--sans);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #2455e624;
+    }
+
+    input:disabled,
+    textarea:disabled,
+    select:disabled {
+      background: #efede6;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      font: 13px/1.6 var(--mono);
+      tab-size: 2;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+      font-size: 13px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      font: 700 12px/1.2 var(--sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: var(--field);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .btn.danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: #d6ada3;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn.small-btn {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+      font: 600 12px/1 var(--sans);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .remove-btn {
+      border: 1px solid #d6ada3;
+      background: transparent;
+      color: #8f3925;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      font: 600 11px/1 var(--sans);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .remove-btn:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Sticky Editor Save Bar */
+    .editor-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 14px -12px 18px;
+      padding: 12px 12px;
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sticky-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .sticky-heading h1 {
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: -0.055em;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font: 500 11px/1.2 var(--mono);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .status-chip::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      flex: 0 0 auto;
+    }
+
+    .status-chip.is-dirty {
+      color: var(--warn);
+      border-color: #dfbe93;
+      background: var(--warn-soft);
+    }
+
+    .status-chip.is-dirty::before {
+      background: var(--orange);
+    }
+
+    .status-chip.is-saving {
+      color: var(--blue);
+      border-color: #b7c6f7;
+      background: var(--blue-soft);
+    }
+
+    .status-chip.is-saving::before {
+      background: var(--blue);
+    }
+
+    .status-chip.is-error {
+      color: var(--danger);
+      border-color: #d9a79d;
+      background: var(--danger-soft);
+    }
+
+    .status-chip.is-error::before {
+      background: var(--danger);
+    }
+
+    .tool-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font: 500 10px var(--mono);
+      color: var(--muted);
+      padding: 2px 5px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+    }
+
+    .save-state {
+      font: 500 11px var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 192px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .editor-content {
+      min-width: 0;
+    }
+
+    .quick-nav {
+      display: grid;
+      gap: 4px;
+      position: sticky;
+      top: 76px;
+      align-content: start;
+      padding: 8px 0;
+    }
+
+    .quick-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .quick-nav a .nav-num {
+      font: 500 10px var(--mono);
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .quick-nav a:hover {
+      color: var(--ink);
+      background: #ebe8df;
+      border-color: var(--line);
+    }
+
+    .quick-nav a[aria-current="location"] {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line-strong);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--blue);
+    }
+
+    .quick-nav a[aria-current="location"] .nav-num {
+      color: var(--blue);
+      opacity: 1;
+    }
+
+    /* Overview Strip */
+    .dashboard-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: 10px;
+      margin: 4px 0 26px;
+    }
+
+    .dashboard-strip > div {
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .mini-label {
+      display: block;
+      font: 500 9px var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .dashboard-strip strong {
+      display: block;
+      overflow-wrap: anywhere;
+      font: 600 12px/1.45 var(--sans);
+    }
+
+    .editor-head {
+      margin: 34px 0 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title {
+      font: 700 18px/1.25 var(--display);
+      letter-spacing: -0.03em;
+      margin: 0 0 4px;
+    }
+
+    .section-subtitle {
+      font: 700 15px/1.3 var(--display);
+      letter-spacing: -0.02em;
+      margin: 24px 0 8px;
+    }
+
+    .section-copy {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bar h2 {
+      font: 700 20px var(--display);
+      letter-spacing: -0.03em;
+      margin: 0 0 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field textarea {
+      min-height: 90px;
+      font: 14px/1.55 var(--sans);
+    }
+
+    .field-error {
+      display: none;
+      margin-top: 5px;
+      font: 500 11px/1.4 var(--mono);
+      color: var(--danger);
+    }
+
+    .field.invalid .field-error,
+    .repeat-field.invalid .field-error {
+      display: block;
+    }
+
+    .field.invalid input,
+    .field.invalid textarea,
+    .field.invalid select,
+    .repeat-field.invalid input,
+    .repeat-field.invalid textarea,
+    .repeat-field.invalid select {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px #b83a261f;
+    }
+
+    .repeat-card.invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .char-count {
+      font: 500 10px var(--mono);
+      text-align: right;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .char-count.over {
+      color: var(--danger);
+    }
+
+    .char-count.ok {
+      color: var(--success);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notice {
+      font: 500 12px var(--mono);
+      color: var(--muted);
+      min-height: 20px;
+      margin-top: 10px;
+    }
+
+    .notice.error {
+      color: var(--danger);
+    }
+
+    .notice.success {
+      color: var(--success);
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 13px 15px;
+      background: #eeece5;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 14px;
+    }
+
+    /* Repeatable cards */
+    .repeat-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .repeat-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--field);
+    }
+
+    .repeat-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ebe8df;
+    }
+
+    .repeat-card-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .repeat-card-title strong {
+      font: 600 11px var(--mono);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .repeat-card-title span {
+      font: 500 12px var(--sans);
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .repeat-card-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .repeat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px 14px;
+    }
+
+    .repeat-field {
+      min-width: 0;
+    }
+
+    .repeat-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .repeat-card textarea {
+      min-height: 82px;
+      font: 14px/1.55 var(--sans);
+    }
+
+    .repeat-actions {
+      margin-top: 12px;
+    }
+
+    /* SEO Preview */
+    .seo-preview {
+      margin-top: 18px;
+      max-width: 680px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--field);
+      font-family: Arial, sans-serif;
+    }
+
+    .seo-url {
+      font-size: 12px;
+      color: #202124;
+      margin-bottom: 5px;
+    }
+
+    .seo-title {
+      font-size: 20px;
+      line-height: 1.3;
+      color: #1a0dab;
+      overflow-wrap: anywhere;
+    }
+
+    .seo-description {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #4d5156;
+      margin-top: 5px;
+    }
+
+    /* Writing / Blog Studio */
+    .blog-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .writing-admin {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .post-library {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      display: grid;
+      gap: 10px;
+    }
+
+    .post-library-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .post-library-head .section-title {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--field);
+      color: var(--muted);
+      font: 600 11px/1 var(--sans);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .filter-pill .pill-count {
+      font: 500 10px/1 var(--mono);
+      opacity: 0.8;
+    }
+
+    .post-search {
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .post-list {
+      display: grid;
+      gap: 8px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .post-list-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--field);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .post-list-item:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .post-list-item[aria-selected="true"] {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: inset 3px 0 0 var(--blue);
+    }
+
+    .post-list-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .post-list-title {
+      display: block;
+      font: 600 13px/1.35 var(--sans);
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .unsaved-dot {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-top: 4px;
+    }
+
+    .post-list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font: 500 10px var(--mono);
+      color: var(--muted);
+    }
+
+    .post-status-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font: 600 9px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .post-status-pill.published {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #b5dcc6;
+    }
+
+    .post-status-pill.draft {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #e5caa4;
+    }
+
+    .post-list-date {
+      font: 400 10px var(--mono);
+      color: var(--muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .post-edit-area {
+      min-width: 0;
+    }
+
+    .writing-empty {
+      padding: 40px 24px;
+      text-align: center;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: var(--field);
+    }
+
+    .post-slug-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .live-article-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font: 600 11px var(--mono);
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Editor Toolbar & View Switcher */
+    .md-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--paper);
+    }
+
+    .md-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .md-tool-btn {
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--field);
+      color: var(--ink);
+      font: 600 11px/1.1 var(--mono);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .md-tool-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .md-tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--field);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      font: 600 11px/1.1 var(--sans);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .view-btn + .view-btn {
+      border-left: 1px solid var(--line);
+    }
+
+    .view-btn:hover {
+      color: var(--ink);
+      background: #efede6;
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .md-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--line);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: var(--field);
+      overflow: hidden;
+    }
+
+    .md-workspace[data-mode="split"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .md-workspace[data-mode="write"] .md-preview-pane {
+      display: none;
+    }
+
+    .md-workspace[data-mode="preview"] .md-editor-pane {
+      display: none;
+    }
+
+    .md-editor-pane {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #postBody {
+      min-height: 360px;
+      border: none;
+      border-radius: 0;
+      font: 13px/1.65 var(--mono);
+      tab-size: 2;
+      padding: 16px;
+      background: var(--field);
+      resize: vertical;
+    }
+
+    #postBody:focus {
+      box-shadow: inset 0 0 0 2px #2455e633;
+    }
+
+    .md-preview-pane {
+      min-width: 0;
+      border-left: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .md-workspace[data-mode="preview"] .md-preview-pane {
+      border-left: none;
+    }
+
+    .preview-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid #e6e3da;
+      font: 500 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .markdown-preview {
+      min-height: 320px;
+      max-height: 540px;
+      overflow: auto;
+      padding: 18px 20px;
+      color: #303735;
+      font: 14px/1.7 var(--sans);
+    }
+
+    .markdown-preview:empty::before {
+      content: 'The write-up preview will appear here.';
+      color: var(--muted);
+    }
+
+    .markdown-preview h1,
+    .markdown-preview h2,
+    .markdown-preview h3,
+    .markdown-preview h4,
+    .markdown-preview h5 {
+      font: 700 20px/1.25 var(--display);
+      margin: 1.4em 0 0.5em;
+      color: var(--ink);
+    }
+
+    .markdown-preview h2:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-preview p,
+    .markdown-preview ul,
+    .markdown-preview ol {
+      margin: 0 0 1em;
+    }
+
+    .markdown-preview blockquote {
+      margin: 1em 0;
+      padding-left: 14px;
+      border-left: 3px solid var(--orange);
+      color: var(--muted);
+    }
+
+    .markdown-preview pre {
+      overflow: auto;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--paper);
+      font: 12px/1.6 var(--mono);
+    }
+
+    .markdown-preview code {
+      font: 12px var(--mono);
+      background: #eeece5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .markdown-preview pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .markdown-preview a {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .editor-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font: 500 11px var(--mono);
+      color: var(--muted);
+    }
+
+    /* Publish-readiness checklist */
+    .readiness-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .readiness-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font: 600 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .readiness-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .readiness-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 500 12px var(--sans);
+      color: var(--muted);
+    }
+
+    .readiness-item::before {
+      content: '○';
+      font: 700 12px var(--mono);
+      color: #a49f92;
+    }
+
+    .readiness-item.pass {
+      color: var(--success);
+    }
+
+    .readiness-item.pass::before {
+      content: '✓';
+      color: var(--success);
+    }
+
+    /* Password details */
+    details summary {
+      cursor: pointer;
+      font: 700 15px var(--display);
+      list-style-position: outside;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--line);
+      font: 500 10px var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .md-workspace[data-mode="split"] {
+        grid-template-columns: 1fr;
+      }
+
+      .md-preview-pane {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .markdown-preview {
+        max-height: 380px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .quick-nav {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 4px 0 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .quick-nav a {
+        white-space: nowrap;
+        padding: 7px 10px;
+      }
+
+      .dashboard-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-strip > div:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .writing-admin {
+        grid-template-columns: 1fr;
+      }
+
+      .post-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: 280px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        margin: 24px auto 40px;
+        padding: 0 16px;
+      }
+
+      .top {
+        padding: 0 16px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .editor-sticky-bar {
+        position: static;
+        margin: 12px 0 16px;
+        padding: 12px 0;
+      }
+
+      .grid,
+      .field-grid,
+      .repeat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .repeat-field.full {
+        grid-column: auto;
+      }
+
+      .dashboard-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-strip > div:last-child {
+        grid-column: auto;
+      }
+
+      .tool-actions {
+        width: 100%;
+      }
+
+      .tool-actions .btn {
+        flex: 1;
+      }
+
+      .blog-actions {
+        width: 100%;
+      }
+
+      .blog-actions .btn {
+        flex: 1;
+      }
+
+      .post-list {
+        grid-template-columns: 1fr;
+        max-height: 240px;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">SH<i>—</i> / STUDIO</a>
+    <a class="top-link" href="/" target="_blank" rel="noreferrer">View portfolio ↗</a>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">PRIVATE EDITOR · SIDDHARTHA HADKHALE</div>
+
+    <!-- Sign-in Panel -->
+    <section id="login" class="panel login">
+      <h1>Welcome back.</h1>
+      <p class="lede">Your portfolio, all in one place. Sign in to manage your profile, projects, writing, SEO, and résumé.</p>
+      <form id="loginForm">
+        <label class="label" for="password">Admin password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <div class="row">
+          <button class="btn" type="submit">Sign in ↗</button>
+        </div>
+      </form>
+      <div class="notice" id="loginMsg" role="status" aria-live="polite"></div>
+      <p class="small">Your initial password is created on the server and is not exposed on this page.</p>
+    </section>
+
+    <!-- Main Studio Editor -->
+    <section id="editor" class="hidden">
+      <div class="editor-sticky-bar" role="region" aria-label="Editor actions and save status">
+        <div class="sticky-heading">
+          <h1>Portfolio studio</h1>
+          <span class="status-chip" id="topStatusChip" role="status" aria-live="polite">Live · saved</span>
+          <span class="kbd-hint" title="Keyboard shortcut to save current section">Ctrl/⌘ + S</span>
+        </div>
+        <div class="tool-actions">
+          <button class="btn secondary small-btn" id="restoreBackup" type="button">Restore backup</button>
+          <input id="backupFile" type="file" accept="application/json,.json" hidden>
+          <button class="btn secondary small-btn" id="export" type="button">Download backup</button>
+          <button class="btn small-btn" id="saveTop" type="button" disabled>Save changes</button>
+          <button class="btn secondary small-btn" id="logout" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <nav class="quick-nav" aria-label="Editor sections">
+          <a href="#profileSection"><span class="nav-num">01</span>Profile</a>
+          <a href="#projectsSection"><span class="nav-num">02</span>Projects</a>
+          <a href="#highlightsSection"><span class="nav-num">03</span>Skills &amp; stats</a>
+          <a href="#writingSection"><span class="nav-num">04</span>Writing studio</a>
+          <a href="#seoSection"><span class="nav-num">05</span>SEO &amp; sharing</a>
+          <a href="#resumeSection"><span class="nav-num">06</span>Résumé</a>
+          <a href="#settingsSection"><span class="nav-num">07</span>Security</a>
+        </nav>
+
+        <div class="editor-content">
+          <div class="dashboard-strip">
+            <div>
+              <span class="mini-label">PORTFOLIO STATUS</span>
+              <strong id="overviewStatus">Live · all changes saved</strong>
+            </div>
+            <div>
+              <span class="mini-label">CONTENT AT A GLANCE</span>
+              <strong id="overviewCounts">Loading your content…</strong>
+            </div>
+            <div>
+              <span class="mini-label">LAST SAVE</span>
+              <strong id="lastSaved">Loaded from server</strong>
+            </div>
+          </div>
+
+          <!-- 01 / Profile -->
+          <div class="editor-head">
+            <div class="eyebrow">01 / Profile</div>
+          </div>
+          <section class="panel" id="profileSection" aria-label="Profile and education">
+            <h2 class="section-title">Profile &amp; education</h2>
+            <p class="section-copy">These details appear in the portfolio intro, links, and contact section.</p>
+            <div id="profileFields" class="field-grid"></div>
+            <h3 class="section-subtitle">Education</h3>
+            <div id="educationFields" class="field-grid"></div>
+          </section>
+
+          <!-- 02 / Projects -->
+          <div class="editor-head">
+            <div class="eyebrow">02 / Selected work</div>
+          </div>
+          <section class="panel" id="projectsSection" aria-label="Projects">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-copy">Edit project details, technologies (comma-separated), status, and card style. Reorder items with the arrows. Changes appear after saving.</p>
+            <div id="projectEditor" class="repeat-list"></div>
+            <div class="row repeat-actions">
+              <button class="btn secondary" id="addProject" type="button">＋ Add project</button>
+              <span class="small" id="projectLimitHint"></span>
+            </div>
+          </section>
+
+          <!-- 03 / Skills & Highlights -->
+          <div class="editor-head">
+            <div class="eyebrow">03 / Toolkit &amp; highlights</div>
+          </div>
+          <section class="panel grid" id="highlightsSection" aria-label="Skills and highlights">
+            <div>
+              <h2 class="section-title">Skills</h2>
+              <p class="section-copy">Edit skill group titles and comma-separated items.</p>
+              <div id="skillEditor" class="repeat-list"></div>
+              <div class="row repeat-actions">
+                <button class="btn secondary" id="addSkillGroup" type="button">＋ Add skill group</button>
+              </div>
+            </div>
+            <div>
+              <h2 class="section-title">Hero stats</h2>
+              <p class="section-copy">Short facts displayed near the top of your portfolio.</p>
+              <div id="statsEditor" class="repeat-list"></div>
+              <div class="row repeat-actions">
+                <button class="btn secondary" id="addStat" type="button">＋ Add highlight</button>
+              </div>
+            </div>
+            <div>
+              <h3 class="section-subtitle" style="margin-top:0">Certifications &amp; recognition</h3>
+              <p class="section-copy">One item per line.</p>
+              <label class="label" for="certifications">Certifications list</label>
+              <textarea id="certifications" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <h3 class="section-subtitle" style="margin-top:0">Areas of interest</h3>
+              <p class="section-copy">One item per line.</p>
+              <label class="label" for="interests">Interests list</label>
+              <textarea id="interests" spellcheck="false"></textarea>
+            </div>
+          </section>
+
+          <!-- 04 / Writing Studio -->
+          <div class="editor-head">
+            <div class="eyebrow">04 / Writing &amp; publishing</div>
+          </div>
+          <section class="panel" id="writingSection" aria-label="Blogs and technical write-ups">
+            <div class="bar">
+              <div>
+                <h2>Blogs &amp; technical write-ups</h2>
+                <p class="section-copy" style="margin-bottom:0">Write in Markdown, preview safely, and save a draft or publish. Drafts are private; published URLs stay fixed.</p>
+              </div>
+              <div class="blog-actions">
+                <button class="btn secondary" id="newPost" type="button">＋ New write-up</button>
+                <button class="btn" id="savePosts" type="button" disabled>Save writing</button>
+                <span class="save-state" id="postSaveState" role="status" aria-live="polite">Saved</span>
+              </div>
+            </div>
+
+            <div class="writing-admin">
+              <aside class="post-library" aria-label="Write-up library">
+                <div class="post-library-head">
+                  <h3 class="section-title">Your writing</h3>
+                  <span class="small" id="postCount">Loading…</span>
+                </div>
+
+                <div class="filter-pills" role="group" aria-label="Filter write-ups by status">
+                  <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">
+                    All <span class="pill-count" id="countAll">0</span>
+                  </button>
+                  <button class="filter-pill" type="button" data-filter="published" aria-pressed="false">
+                    Published <span class="pill-count" id="countPublished">0</span>
+                  </button>
+                  <button class="filter-pill" type="button" data-filter="draft" aria-pressed="false">
+                    Drafts <span class="pill-count" id="countDrafts">0</span>
+                  </button>
+                </div>
+
+                <label class="label" for="postSearch" style="margin:2px 0 0">Search posts</label>
+                <input id="postSearch" class="post-search" type="search" placeholder="Title, slug, category, tag…" autocomplete="off">
+
+                <div id="postList" class="post-list" role="listbox" aria-label="Your blog posts"></div>
+                <p class="small" style="margin:0">Published entries appear on your site, sitemap, and RSS feed. Drafts stay private.</p>
+              </aside>
+
+              <div class="post-edit-area">
+                <div id="postEmpty" class="writing-empty">Choose a write-up from the list to edit, or create a new draft.</div>
+
+                <div id="postForm" class="hidden">
+                  <div class="field-grid">
+                    <div class="field full">
+                      <label class="label" for="postTitle">Title</label>
+                      <input id="postTitle" maxlength="140" autocomplete="off" placeholder="Hardening SSH on a small production VPS">
+                      <div class="char-count" id="postTitleCount">0 / 140</div>
+                    </div>
+
+                    <div class="field">
+                      <label class="label" for="postSlug">Permalink slug</label>
+                      <input id="postSlug" maxlength="96" autocomplete="off" placeholder="hardening-ssh-vps">
+                      <div class="post-slug-row">
+                        <span class="small" id="postSlugHelp">Auto-generated from title until edited.</span>
+                        <a class="live-article-link hidden" id="liveArticleLink" href="#" target="_blank" rel="noopener noreferrer">View live article ↗</a>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="label" for="postCategory">Category</label>
+                      <input id="postCategory" maxlength="60" placeholder="Linux Security">
+                    </div>
+
+                    <div class="field full">
+                      <label class="label" for="postExcerpt">Short summary</label>
+                      <textarea id="postExcerpt" maxlength="280" rows="3" style="min-height:80px;font:14px/1.55 var(--sans)" placeholder="A clear 1–2 sentence summary used on cards, meta descriptions, and RSS."></textarea>
+                      <div class="char-count" id="postExcerptCount">0 / 280</div>
+                    </div>
+
+                    <div class="field">
+                      <label class="label" for="postTags">Tags · comma-separated</label>
+                      <input id="postTags" placeholder="Linux, Monitoring, Hardening">
+                    </div>
+
+                    <div class="field">
+                      <label class="label" for="postStatus">Publication status</label>
+                      <select id="postStatus">
+                        <option value="draft">Draft · private</option>
+                        <option value="published">Published · public</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Markdown Toolbar & View Switcher -->
+                  <div class="md-controls-bar">
+                    <div class="md-toolbar" role="toolbar" aria-label="Markdown formatting">
+                      <button class="md-tool-btn" type="button" data-md="h2" title="Heading 2" aria-label="Insert heading 2">H2</button>
+                      <button class="md-tool-btn" type="button" data-md="h3" title="Heading 3" aria-label="Insert heading 3">H3</button>
+                      <button class="md-tool-btn" type="button" data-md="bold" title="Bold" aria-label="Bold text"><strong>B</strong></button>
+                      <button class="md-tool-btn" type="button" data-md="italic" title="Italic" aria-label="Italic text"><em>I</em></button>
+                      <button class="md-tool-btn" type="button" data-md="code" title="Inline code" aria-label="Inline code">&lt;/&gt;</button>
+                      <button class="md-tool-btn" type="button" data-md="codeblock" title="Code block" aria-label="Insert code block">Code</button>
+                      <button class="md-tool-btn" type="button" data-md="link" title="Link" aria-label="Insert link">Link</button>
+                      <button class="md-tool-btn" type="button" data-md="list" title="Bullet list" aria-label="Insert bullet list">• List</button>
+                      <button class="md-tool-btn" type="button" data-md="quote" title="Blockquote" aria-label="Insert blockquote">“ Quote</button>
+                    </div>
+                    <div class="view-switcher" role="group" aria-label="Editor view mode">
+                      <button class="view-btn" type="button" data-view="write" aria-pressed="false">Write</button>
+                      <button class="view-btn" type="button" data-view="split" aria-pressed="true">Split</button>
+                      <button class="view-btn" type="button" data-view="preview" aria-pressed="false">Preview</button>
+                    </div>
+                  </div>
+
+                  <div class="md-workspace" id="mdWorkspace" data-mode="split">
+                    <div class="md-editor-pane">
+                      <label class="label" for="postBody" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Write-up Markdown body</label>
+                      <textarea id="postBody" rows="18" maxlength="30000" spellcheck="true" placeholder="## Start with the problem&#10;&#10;Write a clear explanation, include code with fenced blocks, and cite sources with Markdown links."></textarea>
+                    </div>
+                    <div class="md-preview-pane">
+                      <div class="preview-pane-head">
+                        <span>Safe live preview</span>
+                        <span>HTML escaped</span>
+                      </div>
+                      <div id="postPreview" class="markdown-preview" aria-live="polite"></div>
+                    </div>
+                  </div>
+
+                  <div class="editor-stats-row">
+                    <span id="postReadStats">0 words · 1 min read</span>
+                    <span id="postBodyCount">0 / 30,000 chars</span>
+                  </div>
+
+                  <!-- Publish-readiness checklist -->
+                  <div class="readiness-box" aria-label="Publish readiness checklist">
+                    <div class="readiness-head">
+                      <span>Publish readiness</span>
+                      <span id="readinessSummary">0 / 5 complete</span>
+                    </div>
+                    <ul class="readiness-list" id="readinessList">
+                      <li class="readiness-item" data-check="slug">Valid slug</li>
+                      <li class="readiness-item" data-check="title">Title ≥ 8 chars</li>
+                      <li class="readiness-item" data-check="excerpt">Summary ≥ 60 chars</li>
+                      <li class="readiness-item" data-check="category">Category set</li>
+                      <li class="readiness-item" data-check="body">Body ≥ 300 chars</li>
+                    </ul>
+                  </div>
+
+                  <div class="row" style="justify-content:space-between">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                      <button class="btn danger small-btn" id="deleteDraft" type="button">Delete draft</button>
+                      <span class="small" id="postDates"></span>
+                    </div>
+                    <span class="small">Changes go live only after <strong>Save writing</strong>.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 / SEO -->
+          <div class="editor-head">
+            <div class="eyebrow">05 / Search visibility</div>
+          </div>
+          <section class="panel" id="seoSection" aria-label="SEO and sharing">
+            <h2 class="section-title">Search result preview</h2>
+            <p class="section-copy">Set the title and description Google and social platforms can use to describe your site. Keep them accurate; search engines may choose different snippets.</p>
+            <div class="field-grid">
+              <div class="field full">
+                <label class="label" for="seoTitle">Page title · 15–70 characters</label>
+                <input id="seoTitle" maxlength="70" autocomplete="off">
+                <div class="char-count" id="seoTitleCount" aria-live="polite"></div>
+                <div class="field-error" id="err-seoTitle"></div>
+              </div>
+              <div class="field full">
+                <label class="label" for="seoDescription">Search description · 40–180 characters</label>
+                <textarea id="seoDescription" maxlength="180" style="min-height:90px;font:14px/1.55 var(--sans)"></textarea>
+                <div class="char-count" id="seoDescriptionCount" aria-live="polite"></div>
+                <div class="field-error" id="err-seoDescription"></div>
+              </div>
+            </div>
+            <div class="seo-preview" aria-label="Example search result">
+              <div class="seo-url">https://siddharthahadkhale.com.np</div>
+              <div class="seo-title" id="seoPreviewTitle">Siddhartha Hadkhale | Cybersecurity, DevOps &amp; Cloud</div>
+              <div class="seo-description" id="seoPreviewDescription">Cybersecurity graduate exploring cloud infrastructure, Linux, DevOps and application security through practical projects.</div>
+            </div>
+          </section>
+
+          <!-- 06 / Résumé -->
+          <div class="editor-head">
+            <div class="eyebrow">06 / Résumé</div>
+          </div>
+          <section class="panel" id="resumeSection" aria-label="Public résumé PDF">
+            <h2 class="section-title">Public résumé PDF</h2>
+            <p class="section-copy">Upload a PDF (up to 5 MB). It becomes publicly viewable at your domain and adds a Résumé button to the homepage. Your current uploaded file is privately backed up when replaced or removed.</p>
+            <div id="resumeStatus" class="notice" role="status">Checking résumé…</div>
+            <label class="label" for="resumeFile">Choose résumé PDF</label>
+            <input id="resumeFile" type="file" accept="application/pdf,.pdf">
+            <div class="row">
+              <button class="btn" id="uploadResume" type="button">Upload / replace PDF</button>
+              <a class="btn secondary hidden" id="resumePreview" href="/resume.pdf" target="_blank" rel="noopener noreferrer">View public résumé ↗</a>
+              <button class="btn danger hidden" id="removeResume" type="button">Remove résumé</button>
+              <span class="notice" id="resumeMsg" role="status" style="margin-top:0"></span>
+            </div>
+            <p class="small">Only upload a version you’re comfortable sharing publicly. The PDF you originally sent is not published automatically.</p>
+          </section>
+
+          <div class="row" style="margin-top:22px">
+            <button class="btn" id="save" type="button" disabled>Save changes</button>
+            <span class="notice" id="saveMsg" role="status" aria-live="polite" style="margin-top:0">Saved</span>
+          </div>
+          <p class="note">Your edits stay in this browser until saved. A private timestamped backup is created on the server before each save; use <strong>Download backup</strong> for a copy you keep yourself.</p>
+
+          <!-- 07 / Account security -->
+          <div class="editor-head">
+            <div class="eyebrow">07 / Account security</div>
+          </div>
+          <details class="panel" id="settingsSection">
+            <summary>Change admin password</summary>
+            <p class="small">Use at least 14 characters. You’ll be signed out after the change.</p>
+            <div class="grid">
+              <div>
+                <label class="label" for="current">Current password</label>
+                <input id="current" type="password" autocomplete="current-password">
+              </div>
+              <div>
+                <label class="label" for="next">New password (14+ characters)</label>
+                <input id="next" type="password" autocomplete="new-password" minlength="14">
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn secondary" id="changePassword" type="button">Update password</button>
+              <span class="notice" id="passMsg" role="status" style="margin-top:0"></span>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <footer>PRIVATE ADMIN · NEVER SHARE YOUR PASSWORD</footer>
+    </section>
+  </main>
+
+  <script src="/markdown.js"></script>
+  <script>
+    'use strict';
+
+    // -------------------------------------------------------------------------
+    // State
+    // -------------------------------------------------------------------------
+    let csrf = null;
+    let original = null;
+    let dirty = false;
+
+    let posts = [];
+    let savedPostsById = new Map();
+    let manualSlugIds = new Set();
+    let activePostId = null;
+    let postsDirty = false;
+    let savingPosts = false;
+    let postFilter = 'all';
+    let postSearchTerm = '';
+    let editorViewMode = 'split';
+    let sectionObserver = null;
+
+    // -------------------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------------------
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+    const esc = (str) =>
+      String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
+    function msg(selector, text, tone = '') {
+      const el = $(selector);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('error', 'success');
+      if (tone) el.classList.add(tone);
+    }
+
+    async function api(url, opts = {}) {
+      opts.headers = {
+        'Content-Type': 'application/json',
+        ...(opts.headers || {}),
+        ...(csrf ? { 'X-CSRF-Token': csrf } : {})
+      };
+      return fetch(url, opts);
+    }
+
+    function postSlugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 96);
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return 'Not saved';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return 'Unknown date';
+      return d.toLocaleDateString('en', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+    }
+
+    function countWords(text) {
+      const trimmed = String(text || '').trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+
+    // -------------------------------------------------------------------------
+    // Field Definitions
+    // -------------------------------------------------------------------------
+    const profileFieldsDef = [
+      ['name', 'Display name'],
+      ['firstName', 'First name'],
+      ['lastName', 'Last name'],
+      ['role', 'Headline'],
+      ['location', 'Location'],
+      ['availability', 'Availability line'],
+      ['email', 'Contact email'],
+      ['github', 'GitHub URL'],
+      ['domain', 'Website domain'],
+      ['intro', 'Hero statement'],
+      ['summary', 'Short introduction'],
+      ['footer', 'Footer note']
+    ];
+
+    const educationFieldsDef = [
+      ['degree', 'Degree'],
+      ['school', 'College'],
+      ['affiliation', 'University / affiliation'],
+      ['result', 'Honours'],
+      ['credits', 'Programme details']
+    ];
+
+    // -------------------------------------------------------------------------
+    // Portfolio Rendering & Collection
+    // -------------------------------------------------------------------------
+    function renderKeyFields(containerSelector, items, obj, multilineKeys = []) {
+      const container = $(containerSelector);
+      container.innerHTML = items.map(([key, label]) => {
+        const isMulti = multilineKeys.includes(key);
+        const inputId = 'f-' + key;
+        const errId = 'err-f-' + key;
+        const inputType = key === 'email' ? 'email' : (key === 'github' ? 'url' : 'text');
+        const control = isMulti
+          ? `<textarea id="${inputId}" data-key="${key}">${esc(obj[key])}</textarea>`
+          : `<input id="${inputId}" type="${inputType}" data-key="${key}" value="${esc(obj[key])}">`;
+        return `
+          <div class="field ${isMulti ? 'full' : ''}">
+            <label class="label" for="${inputId}">${label}</label>
+            ${control}
+            <div class="field-error" id="${errId}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function paintProjects(items) {
+      const total = items.length;
+      $('#projectEditor').innerHTML = items.map((p, i) => `
+        <article class="repeat-card" data-project-card>
+          <div class="repeat-card-head">
+            <div class="repeat-card-title">
+              <strong>PROJECT ${String(i + 1).padStart(2, '0')}</strong>
+              <span>${esc(p.title || 'Untitled project')}</span>
+            </div>
+            <div class="repeat-card-controls">
+              <button class="icon-btn" type="button" data-move-project="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move project ${i + 1} up" title="Move up">↑</button>
+              <button class="icon-btn" type="button" data-move-project="1" ${i === total - 1 ? 'disabled' : ''} aria-label="Move project ${i + 1} down" title="Move down">↓</button>
+              <button class="remove-btn" type="button" data-remove-project aria-label="Remove project ${i + 1}">Remove</button>
+            </div>
+          </div>
+          <div class="repeat-grid">
+            <div class="repeat-field">
+              <label class="label" for="proj-num-${i}">Display number</label>
+              <input id="proj-num-${i}" class="project-number" value="${esc(p.number)}">
+            </div>
+            <div class="repeat-field">
+              <label class="label" for="proj-title-${i}">Project title</label>
+              <input id="proj-title-${i}" class="project-title" value="${esc(p.title)}">
+              <div class="field-error"></div>
+            </div>
+            <div class="repeat-field">
+              <label class="label" for="proj-kind-${i}">Category / type</label>
+              <input id="proj-kind-${i}" class="project-kind" value="${esc(p.kind)}">
+            </div>
+            <div class="repeat-field">
+              <label class="label" for="proj-state-${i}">Status</label>
+              <input id="proj-state-${i}" class="project-state" value="${esc(p.state)}">
+            </div>
+            <div class="repeat-field">
+              <label class="label" for="proj-visual-${i}">Card illustration</label>
+              <select id="proj-visual-${i}" class="project-visual">
+                <option value="process" ${p.visual === 'process' ? 'selected' : ''}>Process / systems</option>
+                <option value="shield" ${p.visual === 'shield' ? 'selected' : ''}>Shield / security</option>
+                <option value="layers" ${p.visual === 'layers' ? 'selected' : ''}>Layers / infrastructure</option>
+              </select>
+            </div>
+            <div class="repeat-field">
+              <label class="label" for="proj-stack-${i}">Technologies · comma-separated</label>
+              <input id="proj-stack-${i}" class="project-stack" value="${esc((p.stack || []).join(', '))}">
+            </div>
+            <div class="repeat-field full">
+              <label class="label" for="proj-desc-${i}">Project description</label>
+              <textarea id="proj-desc-${i}" class="project-description">${esc(p.description)}</textarea>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      const hint = $('#projectLimitHint');
+      if (hint) hint.textContent = `${total} / 30 projects`;
+      $('#addProject').disabled = total >= 30;
+    }
+
+    function paintSkills(items) {
+      const total = items.length;
+      $('#skillEditor').innerHTML = items.map((g, i) => `
+        <article class="repeat-card" data-skill-card>
+          <div class="repeat-card-head">
+            <div class="repeat-card-title">
+              <strong>SKILL GROUP ${String(i + 1).padStart(2, '0')}</strong>
+              <span>${esc(g.group || 'Untitled group')}</span>
+            </div>
+            <div class="repeat-card-controls">
+              <button class="icon-btn" type="button" data-move-skill="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move skill group ${i + 1} up" title="Move up">↑</button>
+              <button class="icon-btn" type="button" data-move-skill="1" ${i === total - 1 ? 'disabled' : ''} aria-label="Move skill group ${i + 1} down" title="Move down">↓</button>
+              <button class="remove-btn" type="button" data-remove-skill aria-label="Remove skill group ${i + 1}">Remove</button>
+            </div>
+          </div>
+          <div class="repeat-field">
+            <label class="label" for="skill-group-${i}">Group title</label>
+            <input id="skill-group-${i}" class="skill-group" value="${esc(g.group)}">
+            <div class="field-error"></div>
+          </div>
+          <div class="repeat-field">
+            <label class="label" for="skill-items-${i}">Skills · comma-separated</label>
+            <textarea id="skill-items-${i}" class="skill-items">${esc((g.items || []).join(', '))}</textarea>
+          </div>
+        </article>
+      `).join('');
+      $('#addSkillGroup').disabled = total >= 12;
+    }
+
+    function paintStats(items) {
+      const total = items.length;
+      $('#statsEditor').innerHTML = items.map((x, i) => `
+        <article class="repeat-card" data-stat-card>
+          <div class="repeat-card-head">
+            <div class="repeat-card-title">
+              <strong>HIGHLIGHT ${String(i + 1).padStart(2, '0')}</strong>
+              <span>${esc(x.label || x.value || 'New stat')}</span>
+            </div>
+            <div class="repeat-card-controls">
+              <button class="icon-btn" type="button" data-move-stat="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move highlight ${i + 1} up" title="Move up">↑</button>
+              <button class="icon-btn" type="button" data-move-stat="1" ${i === total - 1 ? 'disabled' : ''} aria-label="Move highlight ${i + 1} down" title="Move down">↓</button>
+              <button class="remove-btn" type="button" data-remove-stat aria-label="Remove highlight ${i + 1}">Remove</button>
+            </div>
+          </div>
+          <div class="repeat-grid">
+            <div class="repeat-field">
+              <label class="label" for="stat-val-${i}">Value</label>
+              <input id="stat-val-${i}" class="stat-value" value="${esc(x.value)}">
+              <div class="field-error"></div>
+            </div>
+            <div class="repeat-field">
+              <label class="label" for="stat-lbl-${i}">Label</label>
+              <input id="stat-lbl-${i}" class="stat-label" value="${esc(x.label)}">
+              <div class="field-error"></div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function collectProjects() {
+      return $$('[data-project-card]').map((c) => ({
+        number: c.querySelector('.project-number').value,
+        title: c.querySelector('.project-title').value,
+        kind: c.querySelector('.project-kind').value,
+        state: c.querySelector('.project-state').value,
+        description: c.querySelector('.project-description').value,
+        stack: c.querySelector('.project-stack').value.split(',').map((x) => x.trim()).filter(Boolean),
+        visual: c.querySelector('.project-visual').value
+      }));
+    }
+
+    function collectSkills() {
+      return $$('[data-skill-card]').map((c) => ({
+        group: c.querySelector('.skill-group').value,
+        items: c.querySelector('.skill-items').value.split(',').map((x) => x.trim()).filter(Boolean)
+      }));
+    }
+
+    function collectStats() {
+      return $$('[data-stat-card]').map((c) => ({
+        value: c.querySelector('.stat-value').value,
+        label: c.querySelector('.stat-label').value
+      }));
+    }
+
+    function collect() {
+      const d = {
+        ...original,
+        education: { ...original.education }
+      };
+      $$('#profileFields [data-key]').forEach((el) => { d[el.dataset.key] = el.value; });
+      $$('#educationFields [data-key]').forEach((el) => { d.education[el.dataset.key] = el.value; });
+      d.projects = collectProjects();
+      d.skills = collectSkills();
+      d.stats = collectStats();
+      for (const k of ['certifications', 'interests']) {
+        d[k] = $('#' + k).value.split('\n').map((x) => x.trim()).filter(Boolean);
+      }
+      d.seoTitle = $('#seoTitle').value.trim();
+      d.seoDescription = $('#seoDescription').value.trim();
+      return d;
+    }
+
+    function paint(d) {
+      original = d;
+      dirty = false;
+      renderKeyFields('#profileFields', profileFieldsDef, d, ['intro', 'summary']);
+      renderKeyFields('#educationFields', educationFieldsDef, d.education || {});
+      paintProjects(d.projects || []);
+      paintSkills(d.skills || []);
+      paintStats(d.stats || []);
+      for (const k of ['certifications', 'interests']) {
+        $('#' + k).value = (d[k] || []).join('\n');
+      }
+      $('#seoTitle').value = d.seoTitle || 'Siddhartha Hadkhale | Cybersecurity, DevOps & Cloud';
+      $('#seoDescription').value = d.seoDescription || d.summary || '';
+      updateSeoPreview();
+      setSaveState('Saved', true);
+      updateOverview();
+      $('#login').classList.add('hidden');
+      $('#editor').classList.remove('hidden');
+      initScrollSpy();
+    }
+
+    // -------------------------------------------------------------------------
+    // Status, Overview, SEO & Validation
+    // -------------------------------------------------------------------------
+    function updateStatusChip(overrideText = '', overrideClass = '') {
+      const chip = $('#topStatusChip');
+      if (!chip) return;
+      chip.classList.remove('is-dirty', 'is-saving', 'is-error');
+
+      if (overrideText) {
+        chip.textContent = overrideText;
+        if (overrideClass) chip.classList.add(overrideClass);
+        return;
+      }
+
+      if (savingPosts) {
+        chip.textContent = 'Saving writing…';
+        chip.classList.add('is-saving');
+      } else if (dirty && postsDirty) {
+        chip.textContent = 'Portfolio & writing unsaved';
+        chip.classList.add('is-dirty');
+      } else if (dirty) {
+        chip.textContent = 'Portfolio unsaved';
+        chip.classList.add('is-dirty');
+      } else if (postsDirty) {
+        chip.textContent = 'Writing unsaved';
+        chip.classList.add('is-dirty');
+      } else {
+        chip.textContent = 'Live · saved';
+      }
+    }
+
+    function setSaveState(text, clean, tone = '') {
+      $('#save').disabled = clean;
+      $('#saveTop').disabled = clean;
+      msg('#saveMsg', text, tone);
+
+      const status = $('#overviewStatus');
+      if (status) {
+        status.textContent = text.startsWith('Saving')
+          ? 'Saving changes…'
+          : (dirty || postsDirty)
+            ? 'Draft · unsaved changes'
+            : 'Live · all changes saved';
+      }
+
+      if (text.startsWith('Saving')) {
+        updateStatusChip('Saving portfolio…', 'is-saving');
+      } else if (tone === 'error') {
+        updateStatusChip('Fix errors to save', 'is-error');
+      } else {
+        updateStatusChip();
+      }
+    }
+
+    function markDirty() {
+      dirty = true;
+      setSaveState('Unsaved changes', false);
+      updateOverview();
+    }
+
+    function updateSeoPreview() {
+      const title = $('#seoTitle').value;
+      const description = $('#seoDescription').value;
+      $('#seoPreviewTitle').textContent = title || 'Your page title will appear here';
+      $('#seoPreviewDescription').textContent = description || 'Your search description will appear here';
+
+      const tCount = $('#seoTitleCount');
+      tCount.textContent = `${title.length} / 70`;
+      tCount.classList.toggle('over', title.length > 70 || (title.length > 0 && title.trim().length < 15));
+      tCount.classList.toggle('ok', title.trim().length >= 15 && title.length <= 70);
+
+      const dCount = $('#seoDescriptionCount');
+      dCount.textContent = `${description.length} / 180`;
+      dCount.classList.toggle('over', description.length > 180 || (description.length > 0 && description.trim().length < 40));
+      dCount.classList.toggle('ok', description.trim().length >= 40 && description.length <= 180);
+    }
+
+    function updateOverview() {
+      const node = $('#overviewCounts');
+      if (!node) return;
+      const projectCount = $$('#projectEditor [data-project-card]').length;
+      const skillCount = $$('#skillEditor [data-skill-card]').length;
+      const credCount = $('#certifications').value.split('\n').filter((x) => x.trim()).length;
+      node.textContent = `${projectCount} projects · ${skillCount} skill groups · ${credCount} credentials · ${posts.length} write-ups`;
+    }
+
+    function clearValidationErrors() {
+      $$('#editor .invalid').forEach((el) => el.classList.remove('invalid'));
+      $$('#editor [aria-invalid="true"]').forEach((el) => el.removeAttribute('aria-invalid'));
+      $$('#editor .field-error').forEach((el) => { el.textContent = ''; });
+    }
+
+    function validateDraft(d) {
+      clearValidationErrors();
+      const errors = [];
+
+      const bad = (el, message) => {
+        if (!el) return;
+        el.setAttribute('aria-invalid', 'true');
+        const box = el.closest('.field') || el.closest('.repeat-field');
+        if (box) {
+          box.classList.add('invalid');
+          const errNode = box.querySelector('.field-error');
+          if (errNode) errNode.textContent = message;
+        }
+        const card = el.closest('.repeat-card');
+        if (card) card.classList.add('invalid');
+        errors.push({ el, message });
+      };
+
+      if (!d.name.trim()) {
+        bad($('#f-name'), 'Display name is required.');
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+        bad($('#f-email'), 'Enter a valid contact email address.');
+      }
+
+      try {
+        const gh = new URL(d.github);
+        if (gh.protocol !== 'https:') throw new Error('protocol');
+      } catch {
+        bad($('#f-github'), 'GitHub URL must be a valid https:// link.');
+      }
+
+      if (d.seoTitle.length < 15 || d.seoTitle.length > 70) {
+        bad($('#seoTitle'), 'Page title must be 15–70 characters.');
+      }
+
+      if (d.seoDescription.length < 40 || d.seoDescription.length > 180) {
+        bad($('#seoDescription'), 'Search description must be 40–180 characters.');
+      }
+
+      if (d.projects.length > 30) {
+        bad($('#projectEditor'), 'Maximum 30 projects allowed.');
+      }
+
+      if (d.skills.length > 12) {
+        bad($('#skillEditor'), 'Maximum 12 skill groups allowed.');
+      }
+
+      $$('[data-project-card]').forEach((card) => {
+        const el = card.querySelector('.project-title');
+        if (!el.value.trim()) bad(el, 'Project title is required.');
+      });
+
+      $$('[data-skill-card]').forEach((card) => {
+        const el = card.querySelector('.skill-group');
+        if (!el.value.trim()) bad(el, 'Skill group title is required.');
+      });
+
+      $$('[data-stat-card]').forEach((card) => {
+        const val = card.querySelector('.stat-value');
+        const lbl = card.querySelector('.stat-label');
+        if (!val.value.trim()) bad(val, 'Highlight value is required.');
+        if (!lbl.value.trim()) bad(lbl, 'Highlight label is required.');
+      });
+
+      return errors;
+    }
+
+    // -------------------------------------------------------------------------
+    // Portfolio Events (Input, Add, Remove, Reorder)
+    // -------------------------------------------------------------------------
+    function editorChanged(e) {
+      if (e.target.matches(
+        '#profileFields input, #profileFields textarea, ' +
+        '#educationFields input, #educationFields textarea, ' +
+        '#projectEditor input, #projectEditor textarea, #projectEditor select, ' +
+        '#skillEditor input, #skillEditor textarea, ' +
+        '#statsEditor input, #certifications, #interests, ' +
+        '#seoTitle, #seoDescription'
+      )) {
+        markDirty();
+        if (e.target.matches('#seoTitle, #seoDescription')) {
+          updateSeoPreview();
+        }
+        // Clear inline error as soon as the user edits that field
+        const box = e.target.closest('.field, .repeat-field');
+        if (box && box.classList.contains('invalid')) {
+          box.classList.remove('invalid');
+          e.target.removeAttribute('aria-invalid');
+          const errNode = box.querySelector('.field-error');
+          if (errNode) errNode.textContent = '';
+          const card = e.target.closest('.repeat-card');
+          if (card && !card.querySelector('.invalid')) {
+            card.classList.remove('invalid');
+          }
+        }
+        // Update live header snippet on repeat cards
+        const card = e.target.closest('.repeat-card');
+        if (card) {
+          const snippet = card.querySelector('.repeat-card-title span');
+          if (snippet) {
+            if (e.target.classList.contains('project-title')) {
+              snippet.textContent = e.target.value.trim() || 'Untitled project';
+            } else if (e.target.classList.contains('skill-group')) {
+              snippet.textContent = e.target.value.trim() || 'Untitled group';
+            } else if (e.target.classList.contains('stat-label') || e.target.classList.contains('stat-value')) {
+              const lbl = card.querySelector('.stat-label').value.trim();
+              const val = card.querySelector('.stat-value').value.trim();
+              snippet.textContent = lbl || val || 'New stat';
+            }
+          }
+        }
+      }
+    }
+
+    $('#editor').addEventListener('input', editorChanged);
+    $('#editor').addEventListener('change', editorChanged);
+
+    function moveArrayItem(arr, index, delta) {
+      const next = index + delta;
+      if (next < 0 || next >= arr.length) return false;
+      const [moved] = arr.splice(index, 1);
+      arr.splice(next, 0, moved);
+      return true;
+    }
+
+    $('#editor').addEventListener('click', (e) => {
+      if (e.target.closest('#addProject')) {
+        const items = collectProjects();
+        if (items.length >= 30) return;
+        items.push({
+          number: String(items.length + 1).padStart(2, '0'),
+          title: '',
+          kind: '',
+          state: 'IN DEVELOPMENT',
+          description: '',
+          stack: [],
+          visual: 'process'
+        });
+        paintProjects(items);
+        markDirty();
+        const lastInput = $$('#projectEditor .project-title').pop();
+        if (lastInput) lastInput.focus();
+        return;
+      }
+
+      if (e.target.closest('#addSkillGroup')) {
+        const items = collectSkills();
+        if (items.length >= 12) return;
+        items.push({ group: '', items: [] });
+        paintSkills(items);
+        markDirty();
+        const lastInput = $$('#skillEditor .skill-group').pop();
+        if (lastInput) lastInput.focus();
+        return;
+      }
+
+      if (e.target.closest('#addStat')) {
+        const items = collectStats();
+        items.push({ value: '', label: '' });
+        paintStats(items);
+        markDirty();
+        const lastInput = $$('#statsEditor .stat-value').pop();
+        if (lastInput) lastInput.focus();
+        return;
+      }
+
+      const repeatConfigs = [
+        { moveBtn: '[data-move-project]', removeBtn: '[data-remove-project]', cardSel: '[data-project-card]', paintFn: paintProjects, getFn: collectProjects },
+        { moveBtn: '[data-move-skill]', removeBtn: '[data-remove-skill]', cardSel: '[data-skill-card]', paintFn: paintSkills, getFn: collectSkills },
+        { moveBtn: '[data-move-stat]', removeBtn: '[data-remove-stat]', cardSel: '[data-stat-card]', paintFn: paintStats, getFn: collectStats }
+      ];
+
+      for (const cfg of repeatConfigs) {
+        const moveEl = e.target.closest(cfg.moveBtn);
+        if (moveEl) {
+          const card = moveEl.closest(cfg.cardSel);
+          const cards = $$(cfg.cardSel);
+          const idx = cards.indexOf(card);
+          const delta = Number(moveEl.getAttribute(cfg.moveBtn.slice(1, -1)));
+          const items = cfg.getFn();
+          if (moveArrayItem(items, idx, delta)) {
+            cfg.paintFn(items);
+            markDirty();
+            const movedCard = $$(cfg.cardSel)[idx + delta];
+            const focusTarget = movedCard?.querySelector(cfg.moveBtn + '[data-' + cfg.moveBtn.slice(6, -1) + '="' + delta + '"]');
+            if (focusTarget && !focusTarget.disabled) {
+              focusTarget.focus();
+            } else {
+              movedCard?.querySelector('input, textarea')?.focus();
+            }
+          }
+          return;
+        }
+
+        if (e.target.closest(cfg.removeBtn)) {
+          if (!confirm('Remove this item from your draft? Save changes to publish the removal.')) return;
+          const card = e.target.closest(cfg.cardSel);
+          const cards = $$(cfg.cardSel);
+          const items = cfg.getFn();
+          items.splice(cards.indexOf(card), 1);
+          cfg.paintFn(items);
+          markDirty();
+          return;
+        }
+      }
+    });
+
+    async function savePortfolio() {
+      setSaveState('Saving…', true);
+      try {
+        const data = collect();
+        const errors = validateDraft(data);
+        if (errors.length) {
+          setSaveState(`Not saved · ${errors[0].message}`, false, 'error');
+          errors[0].el.focus();
+          errors[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const serialized = JSON.stringify(data);
+        const r = await api('/api/content', { method: 'PUT', body: serialized });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Save failed');
+
+        original = data;
+        const stamp = new Date().toLocaleTimeString();
+        $('#lastSaved').textContent = 'Saved · ' + stamp;
+        try {
+          dirty = JSON.stringify(collect()) !== serialized;
+        } catch {
+          dirty = true;
+        }
+        setSaveState(
+          dirty ? 'Saved · newer edits still need saving' : 'Saved · ' + stamp,
+          !dirty,
+          dirty ? '' : 'success'
+        );
+      } catch (e) {
+        setSaveState('Not saved: ' + e.message, false, 'error');
+      }
+    }
+
+    $('#save').onclick = savePortfolio;
+    $('#saveTop').onclick = savePortfolio;
+
+    // -------------------------------------------------------------------------
+    // Scroll-Spy for Quick Nav
+    // -------------------------------------------------------------------------
+    function setActiveNav(id) {
+      $$('.quick-nav a').forEach((link) => {
+        if (link.getAttribute('href') === '#' + id) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function initScrollSpy() {
+      const links = $$('.quick-nav a');
+      if (!links.length) return;
+      setActiveNav('profileSection');
+
+      if (sectionObserver) {
+        sectionObserver.disconnect();
+      }
+
+      if ('IntersectionObserver' in window) {
+        sectionObserver = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) {
+            setActiveNav(visible[0].target.id);
+          }
+        }, {
+          rootMargin: '-18% 0px -62% 0px',
+          threshold: [0, 0.2, 0.5]
+        });
+
+        links.forEach((link) => {
+          const target = $(link.getAttribute('href'));
+          if (target) sectionObserver.observe(target);
+        });
+      }
+    }
+
+    $$('.quick-nav a').forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href').slice(1);
+        setActiveNav(id);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Backup Export & Draft-Only Restore
+    // -------------------------------------------------------------------------
+    $('#export').onclick = () => {
+      try {
+        const data = collect();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'siddhartha-portfolio-backup.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        msg('#saveMsg', 'Could not create backup: ' + e.message, 'error');
+      }
+    };
+
+    $('#restoreBackup').onclick = () => $('#backupFile').click();
+
+    $('#backupFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      if (file.size > 1024 * 1024) {
+        msg('#saveMsg', 'Backup file must be 1 MB or smaller.', 'error');
+        return;
+      }
+      if (dirty && !confirm('Replace your current unsaved draft with this backup?')) return;
+      try {
+        const d = JSON.parse(await file.text());
+        if (!d || typeof d !== 'object') {
+          throw Error('That file is not a valid portfolio backup');
+        }
+        d.seoTitle = d.seoTitle || 'Siddhartha Hadkhale | Cybersecurity, DevOps & Cloud';
+        d.seoDescription = d.seoDescription || d.summary || '';
+        const needed = [
+          'name', 'firstName', 'lastName', 'role', 'location', 'availability',
+          'email', 'github', 'domain', 'intro', 'summary', 'footer',
+          'seoTitle', 'seoDescription'
+        ];
+        if (
+          needed.some((k) => typeof d[k] !== 'string') ||
+          !d.education ||
+          typeof d.education !== 'object' ||
+          ['degree', 'school', 'affiliation', 'result', 'credits'].some((k) => typeof d.education[k] !== 'string') ||
+          !Array.isArray(d.projects) ||
+          !Array.isArray(d.skills) ||
+          !Array.isArray(d.stats) ||
+          !Array.isArray(d.certifications) ||
+          !Array.isArray(d.interests)
+        ) {
+          throw Error('That file is not a valid portfolio backup');
+        }
+        paint(d);
+        markDirty();
+        setSaveState('Backup loaded · review and save to publish', false);
+        $('#lastSaved').textContent = 'Backup loaded · not published';
+      } catch (err) {
+        msg('#saveMsg', 'Could not restore backup: ' + err.message, 'error');
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // Writing / Blog Studio
+    // -------------------------------------------------------------------------
+    function snapshotPost(p) {
+      return JSON.stringify({
+        slug: p.slug || '',
+        title: p.title || '',
+        excerpt: p.excerpt || '',
+        category: p.category || '',
+        tags: p.tags || [],
+        status: p.status || 'draft',
+        body: p.body || ''
+      });
+    }
+
+    function snapshotAllPosts(list) {
+      const map = new Map();
+      list.forEach((p) => map.set(p.id, snapshotPost(p)));
+      return map;
+    }
+
+    function isPostDirty(p) {
+      if (!savedPostsById.has(p.id)) return true;
+      return snapshotPost(p) !== savedPostsById.get(p.id);
+    }
+
+    function activePost() {
+      return posts.find((p) => p.id === activePostId) || null;
+    }
+
+    function setPostSaveState(text, tone = '') {
+      msg('#postSaveState', text, tone);
+      $('#savePosts').disabled = !postsDirty || savingPosts;
+      const status = $('#overviewStatus');
+      if (status) {
+        status.textContent = savingPosts
+          ? 'Saving writing…'
+          : (dirty || postsDirty)
+            ? 'Draft · unsaved changes'
+            : 'Live · all changes saved';
+      }
+      updateOverview();
+      updateStatusChip();
+    }
+
+    function markPostsDirty() {
+      postsDirty = true;
+      setPostSaveState(savingPosts ? 'Saving · new draft edits pending' : 'Unsaved writing changes');
+    }
+
+    function getFilteredPosts() {
+      const q = postSearchTerm.trim().toLowerCase();
+      return posts.filter((p) => {
+        if (postFilter !== 'all' && p.status !== postFilter) return false;
+        if (!q) return true;
+        const haystack = [
+          p.title,
+          p.slug,
+          p.category,
+          ...(p.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderPostList() {
+      const list = $('#postList');
+      if (!list) return;
+
+      const publishedCount = posts.filter((p) => p.status === 'published').length;
+      const draftCount = posts.length - publishedCount;
+      $('#postCount').textContent = `${posts.length} total`;
+      $('#countAll').textContent = String(posts.length);
+      $('#countPublished').textContent = String(publishedCount);
+      $('#countDrafts').textContent = String(draftCount);
+
+      const visible = getFilteredPosts();
+      if (!visible.length) {
+        list.innerHTML = posts.length
+          ? '<p class="small" style="margin:6px 2px">No write-ups match the current filter.</p>'
+          : '<p class="small" style="margin:6px 2px">No write-ups yet. Create your first draft.</p>';
+        return;
+      }
+
+      list.innerHTML = visible.map((p) => {
+        const unsaved = isPostDirty(p);
+        const dateLabel = p.updatedAt
+          ? 'Updated ' + formatShortDate(p.updatedAt)
+          : 'New draft';
+        return `
+          <button
+            class="post-list-item"
+            type="button"
+            role="option"
+            aria-selected="${p.id === activePostId ? 'true' : 'false'}"
+            data-post-id="${esc(p.id)}"
+          >
+            <span class="post-list-top">
+              <span class="post-list-title">${esc(p.title || 'Untitled draft')}</span>
+              ${unsaved ? '<span class="unsaved-dot" title="Unsaved changes" aria-label="Unsaved changes"></span>' : ''}
+            </span>
+            <span class="post-list-meta">
+              <span class="post-status-pill ${p.status === 'published' ? 'published' : 'draft'}">${p.status === 'published' ? 'Published' : 'Draft'}</span>
+              <span>${esc(p.category || 'Uncategorised')}</span>
+            </span>
+            <span class="post-list-date">
+              <span>${esc(dateLabel)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateReadinessChecklist() {
+      const slug = $('#postSlug').value.trim();
+      const title = $('#postTitle').value.trim();
+      const excerpt = $('#postExcerpt').value.trim();
+      const category = $('#postCategory').value.trim();
+      const body = $('#postBody').value.trim();
+
+      const checks = {
+        slug: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),
+        title: title.length >= 8,
+        excerpt: excerpt.length >= 60,
+        category: category.length > 0,
+        body: body.length >= 300
+      };
+
+      let passed = 0;
+      for (const [key, ok] of Object.entries(checks)) {
+        const item = $(`#readinessList [data-check="${key}"]`);
+        if (item) item.classList.toggle('pass', ok);
+        if (ok) passed++;
+      }
+
+      const summary = $('#readinessSummary');
+      if (summary) {
+        summary.textContent = passed === 5
+          ? 'Ready to publish (5 / 5)'
+          : `${passed} / 5 complete`;
+        summary.style.color = passed === 5 ? 'var(--success)' : 'var(--muted)';
+      }
+    }
+
+    function updatePostPreview() {
+      const p = activePost();
+      if (!p) return;
+
+      const title = $('#postTitle').value.trim() || 'Your write-up title';
+      const excerpt = $('#postExcerpt').value.trim();
+      const body = $('#postBody').value;
+      const rendered = typeof window.renderSafeMarkdown === 'function'
+        ? window.renderSafeMarkdown(body)
+        : esc(body);
+
+      $('#postPreview').innerHTML =
+        `<h2>${esc(title)}</h2>` +
+        (excerpt ? `<p>${esc(excerpt)}</p>` : '') +
+        rendered;
+
+      const tLen = $('#postTitle').value.length;
+      const eLen = $('#postExcerpt').value.length;
+      const bLen = $('#postBody').value.length;
+
+      $('#postTitleCount').textContent = `${tLen} / 140`;
+      $('#postExcerptCount').textContent = `${eLen} / 280`;
+      $('#postBodyCount').textContent = `${bLen.toLocaleString()} / 30,000 chars`;
+
+      const words = countWords(body);
+      const mins = Math.max(1, Math.round(words / 220));
+      $('#postReadStats').textContent = `${words.toLocaleString()} ${words === 1 ? 'word' : 'words'} · ${mins} min read`;
+
+      updateReadinessChecklist();
+    }
+
+    function updateLiveArticleLink(p) {
+      const link = $('#liveArticleLink');
+      if (!link) return;
+      const isLive = Boolean(p && p.publishedAt && p.status === 'published' && p.slug);
+      link.classList.toggle('hidden', !isLive);
+      if (isLive) {
+        link.href = '/writing/' + encodeURIComponent(p.slug) + '/';
+      }
+    }
+
+    function paintPostEditor() {
+      const p = activePost();
+      if (!p) {
+        $('#postEmpty').classList.remove('hidden');
+        $('#postForm').classList.add('hidden');
+        return;
+      }
+
+      $('#postEmpty').classList.add('hidden');
+      $('#postForm').classList.remove('hidden');
+
+      $('#postTitle').value = p.title || '';
+      $('#postSlug').value = p.slug || '';
+      $('#postSlug').disabled = Boolean(p.publishedAt);
+      $('#postSlugHelp').textContent = p.publishedAt
+        ? 'This permalink is fixed because it has been published.'
+        : manualSlugIds.has(p.id)
+          ? 'Custom slug. Published URLs stay fixed.'
+          : 'Auto-generated from title until you edit it.';
+
+      $('#postCategory').value = p.category || '';
+      $('#postExcerpt').value = p.excerpt || '';
+      $('#postTags').value = (p.tags || []).join(', ');
+      $('#postStatus').value = p.status || 'draft';
+      $('#postBody').value = p.body || '';
+      $('#deleteDraft').classList.toggle('hidden', Boolean(p.publishedAt) || p.status === 'published');
+
+      $('#postDates').textContent = p.publishedAt
+        ? `Published ${formatShortDate(p.publishedAt)} · updated ${formatShortDate(p.updatedAt)}`
+        : p.updatedAt
+          ? `Draft · updated ${formatShortDate(p.updatedAt)}`
+          : 'Draft · not yet saved';
+
+      updateLiveArticleLink(p);
+      updatePostPreview();
+    }
+
+    function syncActivePost() {
+      const p = activePost();
+      if (!p) return;
+
+      p.title = $('#postTitle').value.trim();
+      if (!p.publishedAt && !manualSlugIds.has(p.id)) {
+        p.slug = postSlugify(p.title);
+        $('#postSlug').value = p.slug;
+      } else {
+        p.slug = $('#postSlug').value.trim();
+      }
+      p.category = $('#postCategory').value.trim();
+      p.excerpt = $('#postExcerpt').value.trim();
+      p.tags = $('#postTags').value.split(',').map((x) => x.trim()).filter(Boolean);
+      p.status = $('#postStatus').value;
+      p.body = $('#postBody').value;
+
+      $('#deleteDraft').classList.toggle('hidden', Boolean(p.publishedAt) || p.status === 'published');
+      updateLiveArticleLink(p);
+      updatePostPreview();
+      renderPostList();
+    }
+
+    async function loadAdminPosts() {
+      try {
+        const r = await api('/api/admin/posts');
+        const data = await r.json();
+        if (!r.ok) throw Error(data.error || 'Could not load writing');
+
+        posts = data;
+        savedPostsById = snapshotAllPosts(posts);
+        manualSlugIds = new Set(posts.filter((p) => p.slug).map((p) => p.id));
+        activePostId = posts[0]?.id || null;
+        postsDirty = false;
+        renderPostList();
+        paintPostEditor();
+        setPostSaveState(`Saved · ${posts.length} write-ups`);
+      } catch (e) {
+        msg('#postSaveState', 'Could not load writing: ' + e.message, 'error');
+        $('#postCount').textContent = 'Unavailable';
+      }
+    }
+
+    // Filter pills & search
+    $$('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        postFilter = pill.dataset.filter;
+        $$('.filter-pill').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn === pill ? 'true' : 'false');
+        });
+        renderPostList();
+      });
+    });
+
+    $('#postSearch').addEventListener('input', (e) => {
+      postSearchTerm = e.target.value;
+      renderPostList();
+    });
+
+    // View-mode switcher (Write / Split / Preview)
+    function setEditorViewMode(mode) {
+      editorViewMode = mode;
+      $('#mdWorkspace').dataset.mode = mode;
+      $$('.view-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.view === mode ? 'true' : 'false');
+      });
+    }
+
+    $$('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setEditorViewMode(btn.dataset.view));
+    });
+
+    // Markdown formatting toolbar
+    function applyMarkdownFormat(action) {
+      const ta = $('#postBody');
+      if (!ta || ta.disabled) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const value = ta.value;
+      const selected = value.slice(start, end);
+
+      let insert = '';
+      let selStart = start;
+      let selEnd = start;
+
+      const wrapSelection = (before, after, fallback) => {
+        const inner = selected || fallback;
+        insert = before + inner + after;
+        selStart = start + before.length;
+        selEnd = selStart + inner.length;
+      };
+
+      const prefixLines = (prefix, fallback) => {
+        const inner = selected || fallback;
+        const prefixed = inner.split('\n').map((line) => prefix + line).join('\n');
+        const needsLeadingNewline = start > 0 && value[start - 1] !== '\n';
+        insert = (needsLeadingNewline ? '\n' : '') + prefixed;
+        selStart = start + (needsLeadingNewline ? 1 : 0) + prefix.length;
+        selEnd = start + insert.length;
+      };
+
+      switch (action) {
+        case 'h2':
+          prefixLines('## ', 'Section heading');
+          break;
+        case 'h3':
+          prefixLines('### ', 'Subsection heading');
+          break;
+        case 'bold':
+          wrapSelection('**', '**', 'bold text');
+          break;
+        case 'italic':
+          wrapSelection('*', '*', 'italic text');
+          break;
+        case 'code':
+          wrapSelection('`', '`', 'code');
+          break;
+        case 'codeblock': {
+          const inner = selected || '// your code here';
+          const lead = start > 0 && value[start - 1] !== '\n' ? '\n' : '';
+          insert = `${lead}\`\`\`\n${inner}\n\`\`\`\n`;
+          selStart = start + lead.length + 4;
+          selEnd = selStart + inner.length;
+          break;
+        }
+        case 'link': {
+          const label = selected || 'link text';
+          insert = `[${label}](https://example.com)`;
+          selStart = start + label.length + 3;
+          selEnd = selStart + 'https://example.com'.length;
+          break;
+        }
+        case 'list':
+          prefixLines('- ', 'List item');
+          break;
+        case 'quote':
+          prefixLines('> ', 'Quoted note');
+          break;
+        default:
+          return;
+      }
+
+      if (editorViewMode === 'preview') {
+        setEditorViewMode('split');
+      }
+
+      ta.focus();
+      ta.setRangeText(insert, start, end, 'select');
+      ta.setSelectionRange(selStart, selEnd);
+      syncActivePost();
+      markPostsDirty();
+    }
+
+    $$('.md-tool-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyMarkdownFormat(btn.dataset.md));
+    });
+
+    // Post selection & editing
+    $('#postList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-post-id]');
+      if (!btn) return;
+      syncActivePost();
+      activePostId = btn.dataset.postId;
+      renderPostList();
+      paintPostEditor();
+    });
+
+    $('#newPost').onclick = () => {
+      syncActivePost();
+      const id = 'draft-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      posts.unshift({
+        id,
+        slug: '',
+        title: '',
+        excerpt: '',
+        category: '',
+        tags: [],
+        status: 'draft',
+        body: '',
+        createdAt: null,
+        updatedAt: null,
+        publishedAt: null
+      });
+      activePostId = id;
+      postsDirty = true;
+      if (postFilter === 'published') {
+        postFilter = 'all';
+        $$('.filter-pill').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === 'all' ? 'true' : 'false');
+        });
+      }
+      renderPostList();
+      paintPostEditor();
+      $('#postTitle').focus();
+      setPostSaveState('New draft · not saved');
+    };
+
+    $('#postForm').addEventListener('input', (e) => {
+      const p = activePost();
+      if (!p) return;
+      if (e.target === $('#postSlug') && !p.publishedAt) {
+        manualSlugIds.add(p.id);
+        $('#postSlugHelp').textContent = 'Custom slug. Published URLs stay fixed.';
+      }
+      syncActivePost();
+      markPostsDirty();
+    });
+
+    $('#postForm').addEventListener('change', () => {
+      syncActivePost();
+      markPostsDirty();
+    });
+
+    function lockWritingInputs(lock) {
+      $$('#postForm input, #postForm textarea, #postForm select, .md-tool-btn').forEach((el) => {
+        if (lock) {
+          el.dataset.wasDisabled = el.disabled ? '1' : '0';
+          el.disabled = true;
+        } else {
+          el.disabled = el.dataset.wasDisabled === '1';
+          delete el.dataset.wasDisabled;
+        }
+      });
+      $('#newPost').disabled = lock;
+      $('#deleteDraft').disabled = lock;
+      $('#savePosts').disabled = lock || !postsDirty;
+    }
+
+    async function savePosts() {
+      if (savingPosts) return;
+      syncActivePost();
+
+      const invalid = posts.find((p) =>
+        p.status === 'published' && (
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) ||
+          p.title.trim().length < 8 ||
+          p.excerpt.trim().length < 60 ||
+          p.body.trim().length < 300 ||
+          !p.category.trim()
+        )
+      );
+
+      if (invalid) {
+        activePostId = invalid.id;
+        renderPostList();
+        paintPostEditor();
+        setPostSaveState('Complete the publish-readiness checklist before saving as Published.', 'error');
+        $('#readinessList').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('#postTitle').focus();
+        return;
+      }
+
+      if (!postsDirty) return;
+
+      savingPosts = true;
+      setPostSaveState('Saving…');
+      lockWritingInputs(true);
+
+      let lastText = '';
+      let lastTone = '';
+      try {
+        const r = await api('/api/admin/posts', {
+          method: 'POST',
+          body: JSON.stringify(posts)
+        });
+        const data = await r.json();
+        if (!r.ok) throw Error(data.error || 'Could not save writing');
+
+        posts = data.posts;
+        savedPostsById = snapshotAllPosts(posts);
+        postsDirty = false;
+        renderPostList();
+        paintPostEditor();
+        lastText = 'Saved · ' + new Date().toLocaleTimeString();
+        lastTone = 'success';
+      } catch (e) {
+        lastText = 'Not saved: ' + e.message;
+        lastTone = 'error';
+      } finally {
+        savingPosts = false;
+        lockWritingInputs(false);
+        const current = activePost();
+        if (current) {
+          $('#postSlug').disabled = Boolean(current.publishedAt);
+          $('#deleteDraft').classList.toggle('hidden', Boolean(current.publishedAt) || current.status === 'published');
+        }
+        setPostSaveState(lastText, lastTone);
+      }
+    }
+
+    $('#savePosts').onclick = savePosts;
+
+    $('#deleteDraft').onclick = () => {
+      const p = activePost();
+      if (!p || p.publishedAt || p.status === 'published') return;
+      if (!confirm('Delete this unsaved/draft write-up?')) return;
+      posts = posts.filter((x) => x.id !== p.id);
+      manualSlugIds.delete(p.id);
+      activePostId = posts[0]?.id || null;
+      postsDirty = true;
+      renderPostList();
+      paintPostEditor();
+      setPostSaveState('Draft removed · save writing to keep this change');
+    };
+
+    // -------------------------------------------------------------------------
+    // Résumé Upload & Management
+    // -------------------------------------------------------------------------
+    async function refreshResumeAdmin() {
+      try {
+        const r = await fetch('/api/resume/status', { cache: 'no-store' });
+        if (!r.ok) throw Error('Could not check résumé');
+        const d = await r.json();
+        msg(
+          '#resumeStatus',
+          d.available
+            ? 'Résumé uploaded · public link is active'
+            : 'No résumé uploaded · the homepage link is hidden',
+          d.available ? 'success' : ''
+        );
+        $('#resumePreview').classList.toggle('hidden', !d.available);
+        $('#removeResume').classList.toggle('hidden', !d.available);
+      } catch {
+        msg('#resumeStatus', 'Could not check résumé status', 'error');
+      }
+    }
+
+    $('#uploadResume').onclick = async () => {
+      const file = $('#resumeFile').files[0];
+      if (!file) {
+        msg('#resumeMsg', 'Choose a PDF first.', 'error');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        msg('#resumeMsg', 'PDF must be 5 MB or smaller.', 'error');
+        return;
+      }
+      if (file.type && file.type !== 'application/pdf') {
+        msg('#resumeMsg', 'Choose a PDF file.', 'error');
+        return;
+      }
+      if (!confirm('This PDF will be publicly viewable from your portfolio. Continue?')) return;
+
+      $('#uploadResume').disabled = true;
+      msg('#resumeMsg', 'Uploading…');
+      try {
+        const r = await api('/api/resume', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/pdf' },
+          body: file
+        });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Upload failed');
+        $('#resumeFile').value = '';
+        msg('#resumeMsg', 'Uploaded · résumé link is live.', 'success');
+        await refreshResumeAdmin();
+      } catch (e) {
+        msg('#resumeMsg', 'Not uploaded: ' + e.message, 'error');
+      } finally {
+        $('#uploadResume').disabled = false;
+      }
+    };
+
+    $('#removeResume').onclick = async () => {
+      if (!confirm('Remove the public résumé? A private backup will be kept.')) return;
+      $('#removeResume').disabled = true;
+      msg('#resumeMsg', 'Removing…');
+      try {
+        const r = await api('/api/resume', { method: 'DELETE', body: '{}' });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Remove failed');
+        msg('#resumeMsg', 'Removed from public view.', 'success');
+        await refreshResumeAdmin();
+      } catch (e) {
+        msg('#resumeMsg', 'Not removed: ' + e.message, 'error');
+      } finally {
+        $('#removeResume').disabled = false;
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // Auth, Session, Password & Shortcuts
+    // -------------------------------------------------------------------------
+    async function unlock() {
+      const r = await api('/api/content');
+      if (!r.ok) throw Error('Could not load content');
+      paint(await r.json());
+      await refreshResumeAdmin();
+      await loadAdminPosts();
+    }
+
+    (async () => {
+      try {
+        const r = await fetch('/api/session', { cache: 'no-store' });
+        const s = await r.json();
+        if (s.authenticated) {
+          csrf = s.csrf;
+          await unlock();
+        }
+      } catch {
+        // Stay on sign-in panel
+      }
+    })();
+
+    $('#loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg('#loginMsg', 'Checking…');
+      try {
+        const r = await api('/api/login', {
+          method: 'POST',
+          body: JSON.stringify({ password: $('#password').value })
+        });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Sign-in failed');
+        csrf = d.csrf;
+        $('#password').value = '';
+        msg('#loginMsg', '');
+        await unlock();
+      } catch (err) {
+        msg('#loginMsg', err.message, 'error');
+      }
+    });
+
+    $('#logout').onclick = async () => {
+      await api('/api/logout', { method: 'POST', body: '{}' });
+      location.reload();
+    };
+
+    $('#changePassword').onclick = async () => {
+      msg('#passMsg', 'Updating…');
+      try {
+        const r = await api('/api/password', {
+          method: 'POST',
+          body: JSON.stringify({
+            current: $('#current').value,
+            next: $('#next').value
+          })
+        });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Could not update');
+        alert('Password updated. Sign in with the new password.');
+        location.reload();
+      } catch (e) {
+        msg('#passMsg', e.message, 'error');
+      }
+    };
+
+    // Ctrl+S / Cmd+S shortcut
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        if ($('#editor').classList.contains('hidden')) return;
+        e.preventDefault();
+        const inWriting = Boolean(
+          document.activeElement && document.activeElement.closest('#writingSection')
+        );
+        if (inWriting) {
+          savePosts();
+        } else if (dirty) {
+          savePortfolio();
+        }
+      }
+    });
+
+    // Unsaved-changes guard
+    window.addEventListener('beforeunload', (e) => {
+      if (dirty || postsDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  </script>
+</body>
+</html>

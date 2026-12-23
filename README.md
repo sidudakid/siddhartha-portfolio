@@ -1,33 +1,36 @@
 # Siddhartha Hadkhale — portfolio
 
-Responsive custom portfolio, original CSS/SVG illustrations, structured content and a Node.js admin API (no npm dependencies). Résumé-based copy; the résumé phone number is not published.
+Responsive portfolio with an authenticated admin, editable projects/profile/SEO, a publishable technical-writing section, server-rendered article pages, dynamic sitemap/RSS, social previews and a private-by-default résumé upload flow. No npm dependencies are required.
 
-## Deploy to the existing VPS
+## Deploy on the VPS
 
-Nginx and Certbot/HTTPS are already active. Preserve the current Certbot-managed Nginx file; do not replace it with a standalone site config. The portfolio files are ready at /home/admin/siddhartha-portfolio. From SSH, run:
+Nginx and Certbot/HTTPS are already active. The deployment script preserves the existing Certbot-managed site configuration and inserts the portfolio snippet into the domain’s HTTPS server block. Preview its checks with:
 
-    cd /home/admin/siddhartha-portfolio
-    sudo install -m 644 index.html styles.css app.js content.json /var/www/html/
-    sudo install -m 644 nginx-locations.conf /etc/nginx/snippets/siddhartha-portfolio-locations.conf
-    sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.before-portfolio
-    sudo nano /etc/nginx/sites-available/default
+    bash /home/admin/siddhartha-portfolio/deploy.sh --check
 
-In the domain's existing HTTPS (listen 443 ssl) server block, add this one line inside the braces:
+Install/update with:
 
-    include /etc/nginx/snippets/siddhartha-portfolio-locations.conf;
+    sudo bash /home/admin/siddhartha-portfolio/deploy.sh
 
-Save, then test/reload and enable the admin API:
+The script installs the frontend/SEO files, tests Nginx, restarts the backend to load API changes, and reloads Nginx. It does not publish a résumé unless one is uploaded from the admin panel.
 
-    sudo nginx -t && sudo systemctl reload nginx
-    sudo install -m 644 siddhartha-portfolio.service /etc/systemd/system/siddhartha-portfolio.service
-    sudo systemctl daemon-reload && sudo systemctl enable --now siddhartha-portfolio
+## Admin editor
 
-Do not put the include in the HTTP redirect block. This preserves the current TLS certificate and redirects. If Certbot's server blocks differ, inspect them before editing; the include belongs only in the HTTPS server for this domain.
+Open <https://siddharthahadkhale.com.np/admin>. Sign in with the private server password, then change it under Account security. The responsive editor has section navigation, save status, pre-publish checks, SEO title/description preview and character counts, structured editors for profile, education, projects, skills, stats, awards and interests, and résumé management. Download a JSON backup anytime; Restore backup loads it as a draft for review before you save. Unsaved drafts trigger a leave-page warning.
 
-## Admin
+In **Blogs & technical write-ups**, create or edit Markdown posts, preview the sanitized rendering, and save as a private draft or publish. Public articles have stable `/writing/<slug>/` URLs, canonical/OG metadata, `BlogPosting` structured data, and appear in the generated sitemap and RSS feed. Drafts are kept in the private `.posts.json` store, excluded from public APIs, and backed up before each save. Published slugs cannot be changed; change a post to Draft to unpublish it. Three initial write-ups are seeded on the first server start.
 
-After the service starts, read the initial random password privately over SSH: cat /home/admin/siddhartha-portfolio/.first-login-password. Then visit https://siddharthahadkhale.com.np/admin and change the password immediately. Never publish or paste that password into chat. It is generated once and stored in a mode-0600 file; the app stores a scrypt hash, uses HttpOnly/Secure/SameSite sessions, CSRF checks and login throttling, and makes a private backup before each content save. The editor uses JSON so you can change the profile, projects, skills, awards and education. Download a JSON backup before major edits.
+In the Résumé section, choose a PDF up to 5 MB and confirm the public disclosure. Once uploaded, a Résumé link appears on the homepage and the PDF is available at /resume.pdf. Replacing/removing it keeps a private copy under backups/; removal unpublishes it. The PDF attached in chat is not published automatically.
 
-Check status with: sudo systemctl status siddhartha-portfolio; logs with: sudo journalctl -u siddhartha-portfolio -n 50.
+Content is validated and backed up before each save. Admin sessions use HttpOnly/Secure/SameSite cookies, CSRF checks, scrypt password hashes and login throttling. Keep .first-login-password private; delete it after setting a new password.
 
-The admin requires HTTPS; don't submit its password over HTTP.
+## Checks
+
+    node --check app.js
+    node --check server.js
+    bash -n deploy.sh
+    bash deploy.sh --check
+
+## Google indexing
+
+After deployment, add the domain as a Domain property in Google Search Console and complete its DNS ownership verification in Cloudflare. Then submit `https://siddharthahadkhale.com.np/sitemap.xml` under Sitemaps, and use URL inspection for the homepage to request indexing. Keep the site publicly reachable over HTTPS and add real project detail as it grows. Search ranking position is decided by Google and cannot be guaranteed; indexing and authority build over time.

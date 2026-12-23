@@ -1,0 +1,7 @@
+.admin-auth.json
+.first-login-password
+resume.pdf
+backups/
+*.tmp-*
+.posts.json
+.posts.json.tmp
